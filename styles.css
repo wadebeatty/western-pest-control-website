@@ -1525,3 +1525,121 @@ img {
     flex-direction: column;
   }
 }
+
+/* ===========================
+   PRICING SECTION
+   =========================== */
+.pricing {
+  padding: 80px 0;
+  background: #f8f9fc;
+}
+.pricing-header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+@media (max-width: 768px) {
+  .pricing-grid { grid-template-columns: 1fr; max-width: 400px; }
+}
+.pricing-card {
+  background: white;
+  border-radius: 12px;
+  padding: 32px 28px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+  border: 2px solid #e8eaf0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.pricing-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+}
+.pricing-card.pricing-featured {
+  border-color: var(--gold);
+  box-shadow: 0 4px 24px rgba(201,160,64,0.25);
+  transform: translateY(-8px);
+}
+.pricing-badge {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--gold);
+  color: white;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 4px 16px;
+  border-radius: 20px;
+  white-space: nowrap;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.pricing-name {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-top: 8px;
+}
+.pricing-price {
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1;
+}
+.pricing-price span {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #666;
+}
+.pricing-desc {
+  font-size: 0.9rem;
+  color: #555;
+  line-height: 1.5;
+}
+.pricing-features {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 16px;
+  flex: 1;
+}
+.pricing-features li {
+  font-size: 0.88rem;
+  color: #444;
+  padding: 5px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+.pricing-features li:last-child { border-bottom: none; }
+.pricing-note {
+  text-align: center;
+  margin-top: 32px;
+  font-size: 0.88rem;
+  color: #666;
+}
+.pricing-note a {
+  color: var(--navy);
+  font-weight: 600;
+}
+
+/* Fix review avatars (initials) */
+.review-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
