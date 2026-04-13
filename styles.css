@@ -1643,3 +1643,53 @@ img {
   justify-content: center;
   flex-shrink: 0;
 }
+
+/* ===========================
+   TEAM SECTION
+   =========================== */
+.team {
+  padding: 80px 0;
+  background: white;
+}
+.team-header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 24px;
+}
+@media (max-width: 1024px) {
+  .team-grid { grid-template-columns: repeat(4, 1fr); }
+}
+@media (max-width: 768px) {
+  .team-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+}
+@media (max-width: 480px) {
+  .team-grid { grid-template-columns: repeat(2, 1fr); }
+}
+.team-card {
+  text-align: center;
+  transition: transform 0.2s;
+}
+.team-card:hover { transform: translateY(-4px); }
+.team-card img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+}
+.team-name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+.team-title {
+  font-size: 0.8rem;
+  color: #666;
+  margin-top: 2px;
+}
