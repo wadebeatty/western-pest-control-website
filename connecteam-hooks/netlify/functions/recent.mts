@@ -1,26 +1,9 @@
-import { getStore } from "@netlify/blobs";
 import type { Config, Context } from "@netlify/functions";
-import { timingSafeEqual } from "node:crypto";
+import { json, secretsMatch } from "./_shared/auth";
+import { parseEventLine, readEventLines } from "./_shared/events";
 
-const STORE_NAME = "connecteam-events";
-const EVENTS_KEY = "events.jsonl";
 const DEFAULT_LIMIT = 50;
 const MAX_LIMIT = 200;
-
-function json(status: number, body: unknown): Response {
-  return new Response(JSON.stringify(body), {
-    status,
-    headers: { "Content-Type": "application/json" },
-  });
-}
-
-function secretsMatch(provided: string | null, expected: string | undefined): boolean {
-  if (!provided || !expected) return false;
-  const a = Buffer.from(provided);
-  const b = Buffer.from(expected);
-  if (a.length !== b.length) return false;
-  return timingSafeEqual(a, b);
-}
 
 function parseLimit(raw: string | null): number {
   if (!raw) return DEFAULT_LIMIT;
@@ -49,22 +32,9 @@ export default async (req: Request, _context: Context) => {
   const limit = parseLimit(url.searchParams.get("limit"));
 
   try {
-    const store = getStore({ name: STORE_NAME, consistency: "strong" });
-    const existing = (await store.get(EVENTS_KEY)) ?? "";
-    const lines = existing
-      .split("\n")
-      .map((line) => line.trimEnd())
-      .filter((line) => line.length > 0);
-
+    const lines = await readEventLines();
     const newestFirst = lines.slice().reverse().slice(0, limit);
-    const events = newestFirst.map((line) => {
-      try {
-        return JSON.parse(line);
-      } catch {
-        return { raw: line };
-      }
-    });
-
+    const events = newestFirst.map(parseEventLine);
     return json(200, { count: events.length, events });
   } catch (err) {
     console.error("Failed to read Connecteam events", err);

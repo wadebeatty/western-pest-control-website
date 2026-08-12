@@ -5,6 +5,9 @@
 [functions]
   directory = "netlify/functions"
   node_bundler = "esbuild"
+  # Keep Blobs (and its ESM runtime-utils) external so Node resolves package
+  # exports correctly instead of a broken CJS interop path inside the bundle.
+  external_node_modules = ["@netlify/blobs", "@netlify/runtime-utils"]
 
 [build.environment]
   NODE_VERSION = "20"

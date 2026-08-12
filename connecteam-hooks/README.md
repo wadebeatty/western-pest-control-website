@@ -31,3 +31,16 @@ npx netlify dev
 ## Deploy (production)
 
 See the pull request description for the full Wade / Netlify CLI steps (site name suggestion: `western-connecteam-hooks`).
+
+After pulling dependency fixes, redeploy from this folder:
+
+```bash
+cd connecteam-hooks
+npm install
+npx netlify deploy --prod
+```
+
+## Notes
+
+- `package.json` sets `"type": "module"` and pins `@netlify/blobs@10.7.12` + `@netlify/runtime-utils@2.3.0` (CJS+ESM dual build) so production does not hit `ERR_REQUIRE_ESM` from older Blobs/`runtime-utils` combos.
+- Functions use `.mts` + dynamic `import("@netlify/blobs")` so the ESM export map is preferred.
