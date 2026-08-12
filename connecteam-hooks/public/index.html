@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Western Pest — Connecteam Hooks</title>
+    <style>
+      :root {
+        --ink: #1a2e1f;
+        --muted: #4a6352;
+        --bg1: #e8f0ea;
+        --bg2: #d4e4d8;
+        --accent: #2d6a3e;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "Segoe UI", Georgia, serif;
+        color: var(--ink);
+        background:
+          radial-gradient(ellipse 80% 60% at 20% 10%, #c5dbc9 0%, transparent 55%),
+          linear-gradient(160deg, var(--bg1), var(--bg2));
+        display: grid;
+        place-items: center;
+        padding: 2rem;
+      }
+      main {
+        max-width: 28rem;
+        text-align: center;
+      }
+      h1 {
+        font-size: clamp(1.6rem, 4vw, 2.1rem);
+        letter-spacing: -0.02em;
+        margin: 0 0 0.75rem;
+      }
+      p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+      code {
+        font-size: 0.9em;
+        color: var(--accent);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Western Pest Connecteam Hooks</h1>
+      <p>
+        Webhook ingestion endpoint for Connecteam. Post events to
+        <code>/hooks/connecteam</code>.
+      </p>
+    </main>
+  </body>
+</html>
