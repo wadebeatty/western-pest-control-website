@@ -1,0 +1,23 @@
+[build]
+  publish = "public"
+  command = "npm install"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# Friendly webhook URL → function (also available via function path config)
+[[redirects]]
+  from = "/hooks/connecteam"
+  to = "/.netlify/functions/connecteam-webhook"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/hooks/recent"
+  to = "/.netlify/functions/recent"
+  status = 200
+  force = true

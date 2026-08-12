@@ -1,0 +1,10 @@
+{
+  "name": "western-connecteam-hooks",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Standalone Netlify site for Western Pest Connecteam webhook ingestion",
+  "dependencies": {
+    "@netlify/blobs": "^9.1.2",
+    "@netlify/functions": "^3.0.0"
+  }
+}
